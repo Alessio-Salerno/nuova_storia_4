@@ -1,16 +1,13 @@
 <x-layout>
 
-
-        {{-- SNIPPET MESSAGGIO --}}
-        @if (session()->has('message'))
+    {{-- SNIPPET MESSAGGIO --}}
+    @if (session()->has('message'))
         <div class="alert alert-success text-center shadow rounded w-50">
             {{ session('message') }}
         </div>
-       @endif
+    @endif
 
-
-
-    {{-- MESSAGGIO DI ERRORE (ad esempio per middleware IsRevisor) --}}
+    {{-- MESSAGGIO DI ERRORE --}}
     @if (session()->has('errorMessage'))
         <div class="alert alert-danger text-center shadow rounded w-50 mx-auto mt-4">
             {{ session('errorMessage') }}
@@ -21,12 +18,12 @@
     <div class="container-fluid text-center">
         <div class="row vh-100 justify-content-center align-items-center">
             <div class="col-12">
-                <h1 class="display-1 fw-bold">Presto.it</h1>
+                <h1 class="display-1 fw-bold">{{ __('ui.hello') }}</h1>
 
                 @auth
                     <div class="my-4">
                         <a href="{{ route('create.article') }}" class="btn btn-dark btn-lg">
-                            Pubblica un articolo
+                            {{ __('ui.publish_article') }}
                         </a>
                     </div>
                 @endauth
@@ -43,7 +40,7 @@
                 </div>
             @empty
                 <div class="col-12 text-center">
-                    <h3 class="text-muted">Non sono ancora stati creati articoli</h3>
+                    <h3 class="text-muted">{{ __('ui.noArticles') }}</h3>
                 </div>
             @endforelse
         </div>
